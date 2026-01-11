@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/providers/auth-provider";
 import { useLogout } from "@/features/auth/hooks/use-auth";
 
@@ -12,6 +12,7 @@ export default function DashboardLayout({
 }) {
   const { user } = useAuth();
   const { mutate: logout } = useLogout();
+  const pathname = usePathname();
   return (
     <div className="flex min-h-screen w-full bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark">
       {/* SideNavBar */}
@@ -34,39 +35,69 @@ export default function DashboardLayout({
           </div>
           <nav className="flex flex-col gap-2">
             <Link
-              className="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary"
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                pathname === "/dashboard"
+                  ? "bg-primary/10 dark:bg-primary/20 text-primary"
+                  : "text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5"
+              }`}
               href="/dashboard"
             >
               <span className="material-symbols-outlined">dashboard</span>
-              <p className="text-sm font-semibold leading-normal">Dashboard</p>
+              <p className={`text-sm leading-normal ${
+                pathname === "/dashboard" ? "font-semibold" : "font-medium"
+              }`}>Dashboard</p>
             </Link>
             <Link
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5 transition-colors duration-200"
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                pathname?.startsWith("/dashboard/employees")
+                  ? "bg-primary/10 dark:bg-primary/20 text-primary"
+                  : "text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5"
+              }`}
               href="/dashboard/employees"
             >
               <span className="material-symbols-outlined">person</span>
-              <p className="text-sm font-medium leading-normal">Employees</p>
+              <p className={`text-sm leading-normal ${
+                pathname?.startsWith("/dashboard/employees") ? "font-semibold" : "font-medium"
+              }`}>Employees</p>
             </Link>
             <Link
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5 transition-colors duration-200"
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                pathname?.startsWith("/dashboard/recruitment")
+                  ? "bg-primary/10 dark:bg-primary/20 text-primary"
+                  : "text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5"
+              }`}
               href="/dashboard/recruitment"
             >
               <span className="material-symbols-outlined">work</span>
-              <p className="text-sm font-medium leading-normal">Recruitment</p>
+              <p className={`text-sm leading-normal ${
+                pathname?.startsWith("/dashboard/recruitment") ? "font-semibold" : "font-medium"
+              }`}>Recruitment</p>
             </Link>
             <Link
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5 transition-colors duration-200"
-              href="#"
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                pathname?.startsWith("/dashboard/reports")
+                  ? "bg-primary/10 dark:bg-primary/20 text-primary"
+                  : "text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5"
+              }`}
+              href="/dashboard/reports"
             >
               <span className="material-symbols-outlined">bar_chart</span>
-              <p className="text-sm font-medium leading-normal">Reports</p>
+              <p className={`text-sm leading-normal ${
+                pathname?.startsWith("/dashboard/reports") ? "font-semibold" : "font-medium"
+              }`}>Reports</p>
             </Link>
             <Link
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5 transition-colors duration-200"
-              href="#"
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                pathname?.startsWith("/dashboard/settings")
+                  ? "bg-primary/10 dark:bg-primary/20 text-primary"
+                  : "text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-white/5"
+              }`}
+              href="/dashboard/settings"
             >
               <span className="material-symbols-outlined">settings</span>
-              <p className="text-sm font-medium leading-normal">Settings</p>
+              <p className={`text-sm leading-normal ${
+                pathname?.startsWith("/dashboard/settings") ? "font-semibold" : "font-medium"
+              }`}>Settings</p>
             </Link>
           </nav>
         </div>
